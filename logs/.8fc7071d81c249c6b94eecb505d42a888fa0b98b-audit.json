@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "/home/siah/rocm/logs/.8fc7071d81c249c6b94eecb505d42a888fa0b98b-audit.json",
+    "files": [
+        {
+            "date": 1754973518676,
+            "name": "/home/siah/rocm/logs/mcp-puppeteer-2025-08-11.log",
+            "hash": "de40280fc35c4592e3136f4debbdc694030d249d1aca4449725d7bf04b86bc6d"
+        }
+    ],
+    "hashType": "sha256"
+}

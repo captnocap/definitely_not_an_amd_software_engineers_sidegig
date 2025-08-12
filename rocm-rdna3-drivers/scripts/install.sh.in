@@ -1,0 +1,66 @@
+#!/bin/bash
+# Installation script for ROCm RDNA3 drivers
+# Template file - gets configured by CMake
+
+# THIS IS A TEMPLATE - DO NOT RUN DIRECTLY
+# Use the configured version in build/scripts/install.sh
+
+echo "=========================================="
+echo "ROCm RDNA3 Drivers Installation"
+echo "Version: @PROJECT_VERSION@"
+echo "=========================================="
+echo ""
+echo "⚠️  WARNING: This will install kernel modules!"
+echo "⚠️  This may void your GPU warranty!"
+echo "⚠️  Use at your own risk!"
+echo ""
+echo "Supported GPUs:"
+echo "  - RX 7900 XTX"
+echo "  - RX 7900 XT"
+echo "  - RX 7800 XT"
+echo "  - RX 7700 XT"
+echo "  - RX 7600"
+echo ""
+
+# Check if running as root
+if [ "$EUID" -ne 0 ]; then
+    echo "❌ This script must be run as root (use sudo)"
+    exit 1
+fi
+
+# Check for RDNA3 GPU
+echo "🔍 Checking for RDNA3 GPU..."
+if ! lspci | grep -E "(744C|7448|7434|7424|7414)" > /dev/null; then
+    echo "❌ No supported RDNA3 GPU found!"
+    echo "   Make sure your GPU is properly installed and detected."
+    exit 1
+fi
+
+echo "✅ RDNA3 GPU detected"
+
+# Backup existing drivers (just in case)
+echo "💾 Creating backup of existing drivers..."
+BACKUP_DIR="/var/backups/rocm-rdna3-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$BACKUP_DIR"
+
+# This is where we would actually install things
+# But for now, just show what we would do
+echo ""
+echo "📦 Would install the following components:"
+echo "  - Kernel modules: amdgpu-compute, rdna3-hal, rdna3-memory-mgmt"
+echo "  - Runtime library: librocm-rdna3-runtime.so"
+echo "  - Compute libraries: ROCBlas, MIOpen, ROCfft optimizations"
+echo "  - Development tools: profiler, debugger, diagnostics"
+echo ""
+echo "🚫 INSTALLATION DISABLED FOR SAFETY"
+echo "   This is a development/demonstration version"
+echo "   Actual installation would require:"
+echo "     1. Kernel module compilation"
+echo "     2. DKMS integration"
+echo "     3. Library installation"
+echo "     4. System configuration"
+echo ""
+echo "To enable installation, modify this script and remove safety checks."
+echo "But seriously, don't do that unless you know what you're doing!"
+
+exit 0

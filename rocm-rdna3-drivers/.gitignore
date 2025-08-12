@@ -1,0 +1,70 @@
+# Build directories
+build/
+build-*/
+*.build/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+
+# Kernel module build artifacts
+*.ko
+*.o
+*.mod.c
+*.mod
+*.symvers
+*.order
+.tmp_versions/
+modules.builtin
+modules.order
+
+# Compiled libraries
+*.so
+*.so.*
+*.a
+*.la
+*.lo
+
+# Debug and profiling
+*.gcda
+*.gcno
+*.gcov
+coverage.info
+coverage/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Package files
+*.deb
+*.rpm
+*.tar.gz
+*.tar.xz
+
+# Logs
+*.log
+
+# Backup files
+*.bak
+*.orig
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Don't accidentally commit real GPU-destroying code
+*DANGER*
+*UNSAFE*
+*PRODUCTION*
+
+# Safety first!
+install-for-real.sh
+actually-install.sh
+no-really-install.sh

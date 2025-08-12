@@ -1,0 +1,29 @@
+# Kernel module Makefile template
+# This gets configured by CMake with proper paths and options
+
+obj-m += amdgpu-compute.o rdna3-hal.o rdna3-memory-mgmt.o
+
+# AMDGPU compute module
+amdgpu-compute-objs := amdgpu-compute/amdgpu_compute_main.o \
+                       amdgpu-compute/amdgpu_compute_queue.o \
+                       amdgpu-compute/amdgpu_compute_memory.o
+
+# RDNA3 HAL module  
+rdna3-hal-objs := rdna3-hal/rdna3_device.o \
+                  rdna3-hal/rdna3_compute_units.o \
+                  rdna3-hal/rdna3_memory.o
+
+# Memory management module
+rdna3-memory-mgmt-objs := memory-mgmt/rdna3_memory_pool.o \
+                          memory-mgmt/rdna3_memory_alloc.o
+
+# Compiler flags
+ccflags-y := -I@CMAKE_SOURCE_DIR@/include
+@ENABLE_DEBUG_TRUE@ccflags-y += -DDEBUG -g
+@ENABLE_DEBUG_FALSE@ccflags-y += -O3 -DNDEBUG
+
+# Module information
+MODULE_LICENSE("MIT");
+MODULE_AUTHOR("Definitely Not AMD Engineers");
+MODULE_DESCRIPTION("ROCm compute drivers for consumer RDNA3 GPUs");
+MODULE_VERSION("@PROJECT_VERSION@");
